@@ -26,7 +26,8 @@ once for the docs.
 
 | Project folder | Commands |
 |---|---|
-| `.opum/tasks/`, `.opum/context/` (also beside an old folder) | `opum-tasks`, `opum-context` |
+| `.opum/tasks/`, `.opum/context/` | `opum-tasks`, `opum-context` |
+| both a 1.0 folder and its old one | The 1.0 folder wins: `opum-tasks`, `opum-context`. They read but **write nothing** until the old folder is renamed or removed. Ask the question in your message, say it is not filed, and leave the folder to the user |
 | only `.quest/`, `.lore/` (the layout before 1.0) | `quest`, `lore` (the same tools' old names) if installed. Otherwise `opum-tasks`, `opum-context` **for reading only** (search and query): 1.0 refuses to write there. Ask the question in your message, say it is not filed, and name `opum-tasks migrate` or `opum-context migrate` |
 | neither | Ask the question in your message and say the project has no tracker, so it is not recorded. `opum-tasks init` starts one (`opum-context init` starts a docs bundle) |
 
