@@ -15,7 +15,7 @@ sequenceDiagram
     S->>S: keep working
     O->>Q: answer A, B or C text
     Q-->>S: answered
-    S->>Q: record verbatim
+    S->>Q: record verbatim (decision only)
     S->>L: ADR, when significant
 ```
 
@@ -65,8 +65,12 @@ Every write carries `--actor … --actor-kind delegated-agent --accountable-huma
 ## Recording the answer
 
 - Record the operator's words **verbatim**: A, B, or the C text.
-- With the question record, use `opum-tasks question answer <id>`. Until then,
-  edit the decision to `accepted` and write the outcome as "A" or "B" with the
+- With the question record, an agent asks and reads questions (`question ask`,
+  `question list`, `question view`); answering one
+  (`opum-tasks question answer <id>`) is for a person, and an agent never runs it
+  with `--actor-kind human`.
+- Until there is a question record, edit the decision to `accepted` and write
+  the outcome as "A" or "B" with the
   verbatim text, or the C text verbatim.
 - A task blocked on the question names it, or links the decision id.
 
