@@ -31,6 +31,10 @@ once for the docs.
 | only `.quest/`, `.lore/` (the layout before 1.0) | `quest`, `lore` (the same tools' old names) if installed. Otherwise `opum-tasks`, `opum-context` **for reading only** (search and query): 1.0 refuses to write there. Ask the question in your message, say it is not filed, and name `opum-tasks migrate` or `opum-context migrate` |
 | neither | Ask the question in your message and say the project has no tracker, so it is not recorded. `opum-tasks init` starts one (`opum-context init` starts a docs bundle) |
 
+If `quest question ask` or another write is refused (exit 6, naming `migrate`), the
+1.0 commands are installed under the old name. The question is **not filed**: show
+it to the person in your message, and leave migrating to them.
+
 If the command the row calls for is not installed, say which one, and that
 `opum add tasks` or `opum add context` installs it. Still ask the question.
 
@@ -69,6 +73,11 @@ Every write carries `--actor … --actor-kind delegated-agent --accountable-huma
   `question list`, `question view`); answering one
   (`opum-tasks question answer <id>`) is for a person, and an agent never runs it
   with `--actor-kind human`.
+- When the person answers in the chat, give them the exact command to run
+  themselves, with the id and their words filled in:
+  `opum-tasks question answer <id> --choice <A|B> --actor <their id> --actor-kind human`,
+  or `--text "<their words>"` in place of `--choice` for their own answer (`quest`
+  in a project from before 1.0).
 - Until there is a question record, edit the decision to `accepted` and write
   the outcome as "A" or "B" with the
   verbatim text, or the C text verbatim.
