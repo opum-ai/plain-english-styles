@@ -1,6 +1,6 @@
 ---
 name: operator-questions
-description: "Use when you need the operator to decide something. Shapes one A/B question with one recommendation, a free-text C, the trade-offs on cost, quality and speed, and a Mermaid diagram, sized to the active Plain English level; then files it in Quest and records the answer, writing an ADR in Lore when the decision is architecturally significant."
+description: "Use when you need the operator to decide something. Shapes one A/B question with one recommendation, a free-text C, the trade-offs on cost, quality and speed, and a Mermaid diagram, sized to the active Plain English level; then files it in Opum Tasks and records the answer, writing an ADR in Opum Context when the decision is architecturally significant."
 ---
 
 # Operator questions
@@ -11,35 +11,36 @@ one outside what was delegated to you. It does two jobs.
 1. **Shape** one question for the person who decides. A and B with one
    recommendation, a free-text C, the trade-offs on cost, quality and speed, and
    a Mermaid diagram. The question is sized to the active Plain English level.
-2. **File and record** the question and its answer in Quest. When the decision is
-   architecturally significant, it also becomes an ADR in Lore.
+2. **File and record** the question and its answer in Opum Tasks (`opum-tasks`). When the decision is
+   architecturally significant, it also becomes an ADR in Opum Context
+   (`opum-context`).
 
 The output style shapes every reply. This skill loads only when a question is
 being asked, so it can carry rules too long for a style file: the diagram types,
-the Quest and Lore commands, and the worked examples.
+the tracker and docs commands, and the worked examples.
 
 ```mermaid
 flowchart TD
     N[A decision is needed] --> S{Can I decide it safely myself?}
     S -- yes --> D[Decide and report it]
-    S -- no --> P{Already decided?<br/>quest search + lore query}
+    S -- no --> P{Already decided?<br/>opum-tasks search + opum-context query}
     P -- yes --> C[Cite the record and act on it]
     P -- no --> L[Read the level from the active style]
     L --> W[Write: question, A, B, trade-offs,<br/>recommendation, C, diagram]
-    W --> F{quest question exists?}
-    F -- yes --> Q1[quest question ask]
-    F -- no --> Q2[quest decision create --status proposed]
+    W --> F{opum-tasks question exists?}
+    F -- yes --> Q1[opum-tasks question ask]
+    F -- no --> Q2[opum-tasks decision create --status proposed]
     Q1 --> K[Keep working; do not block]
     Q2 --> K
     K --> A[Answer arrives] --> R[Record the answer verbatim]
     R --> G{Architecturally significant?}
-    G -- yes --> ADR[lore ADR naming the decision id]
+    G -- yes --> ADR[opum-context ADR naming the decision id]
     G -- no --> E[Done]
 ```
 
 The same flow in words: decide it yourself if you safely can. If you cannot,
 cite an earlier decision if one exists. Otherwise write the question at the
-reader's level, file it in Quest and keep working. When the answer arrives,
+reader's level, file it in Opum Tasks and keep working. When the answer arrives,
 record it, and write an ADR when the decision is architecturally significant.
 
 **Never ask for a decision you can make yourself.** That rule is the styles'
@@ -111,15 +112,17 @@ renders are in [diagrams.md](diagrams.md).
 
 ## File it, and record the answer
 
-Search first, file the question in Quest without blocking, and record the
+Search first, file the question in Opum Tasks without blocking, and record the
 operator's answer verbatim. The commands, the fallback when the question record
-does not exist yet, and the Lore ADR are in
-[quest-and-lore.md](quest-and-lore.md).
+does not exist yet, and the ADR are in
+[tasks-and-context.md](tasks-and-context.md). **The project's folder decides which
+command to run**, so read that first: a project from before 1.0 uses `quest` and
+`lore`, the same tools' old names.
 
 ## What this skill does not do
 
 - It does not redraw the question tool's `preview` field; a mod cannot reach it.
   Put the diagram in the message text above the question.
-- It does not build `quest question`; it detects that command by presence.
+- It does not build `opum-tasks question`; it detects that command by presence.
 - It does not decide who is asked. The skill shapes and files a question; the
   routing of operator questions is not its business.

@@ -40,7 +40,7 @@ The plugin draws its own diagrams with a mod (`hooks/register.tsx`, backed by
 and mobile it draws the SVG; a type it cannot draw, or a diagram too wide for the
 pane, keeps its source and offers an **Open diagram** button. GitHub renders
 Mermaid natively, so the same source also draws in a pull request body, an issue,
-and a Lore document on GitHub.
+and an Opum Context document on GitHub.
 
 The question tool's `preview` field is monospace and the mod cannot redraw it.
 When the skill asks through that tool, each option's preview carries its

@@ -99,7 +99,7 @@ For a decisive check, use a canary: add a line to the style body telling Claude 
 
 Two pieces ship beside the styles. Neither changes an installed style, and both arrive with a plugin install.
 
-**The `operator-questions` skill** (`skills/operator-questions/`) shapes one decision question for the person who decides: A and B with one recommendation, a free-text C, the trade-offs on cost, quality and speed, and one Mermaid diagram, sized to the active style's level. It then files the question in Quest and records the answer, writing a Lore ADR when the decision is architecturally significant.
+**The `operator-questions` skill** (`skills/operator-questions/`) shapes one decision question for the person who decides: A and B with one recommendation, a free-text C, the trade-offs on cost, quality and speed, and one Mermaid diagram, sized to the active style's level. It then files the question in Opum Tasks and records the answer, writing an Opum Context ADR when the decision is architecturally significant. The project's folder picks the command; a project from before 1.0 (`.quest/`, `.lore/`) uses `quest` and `lore`.
 
 **The diagram mod** (`hooks/register.tsx`, with `renderer/render.mjs`) draws every closed Mermaid fence in an assistant message in place: Unicode art on the terminal, SVG on desktop, VS Code and mobile. A diagram type the bundled renderer cannot draw, or one too wide for its row, keeps its source and offers an **Open diagram** button for a browser view.
 
